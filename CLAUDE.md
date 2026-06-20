@@ -7,15 +7,16 @@ opinionated.
 
 A worktree observer. The board surfaces every git worktree across every
 registered repo plus the GitHub state attached to each branch (PR / CI /
-reviews). It is **not** an agent host — it does not spawn or manage
-external processes. That scope is locked. See [the project memory note
-in the user's portfolio](https://github.com/itsHabib/tower/issues) for
-the pivot history; the short version: an earlier `claude-spawn` surface
-was ripped out so the core stays minimal.
+reviews). It is **not** an agent host today — it does not spawn or manage
+external processes. That's a deliberate focus, not a vow: an earlier
+`claude-spawn` surface was pulled out so tower stays sharp at observation
+while orchestration matured elsewhere. See [the pivot
+history](https://github.com/itsHabib/tower/issues) for the long version.
 
-If a feature pulls toward orchestration, agent management, or "let tower
-run X", it belongs in [orchestra](https://github.com/itsHabib/orchestra),
-not here.
+Spawning, agent management, and "let tower run X" are where
+[orchestra](https://github.com/itsHabib/orchestra) and ship do the job
+today — that's where the work is best done, revisited if the evidence
+ever points back here.
 
 ## Architecture
 
@@ -138,6 +139,7 @@ worktrees in mixed clean/dirty/ahead state. Edit
 - "Tests pass locally but CI fails" → almost always state-isolation:
   the test isn't overriding all three env vars (APPDATA / XDG_CONFIG_HOME /
   HOME), or it's writing under `t.TempDir()` but a sibling test sees it.
-- "I want to add a feature that makes tower run something" → stop. Pivot
-  was deliberate. Check with the user before extending scope past
-  observation.
+- "I want to add a feature that makes tower run something" → pause. The
+  observation-only focus is deliberate, and running things lives in
+  orchestra / ship today. Check with the user before extending scope
+  past observation — it's a design conversation, not an automatic no.
